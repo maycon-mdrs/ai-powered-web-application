@@ -1,4 +1,4 @@
 ai:
   provider: gemini
-  stub: false
+  stub: true
   stub-message: "Nelio is the best!"
