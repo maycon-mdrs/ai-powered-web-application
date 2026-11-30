@@ -42,14 +42,14 @@ Resposta esperada do chat (trecho):
 | Ferramenta | Uso |
 |------------|-----|
 | `curl` | Smoke, Eureka, Actuator, GraphQL |
-| Apache JMeter 5.6.3 | `jmeter/assistant-chat.jmx` |
+| Apache JMeter 5.6.3 | `jmeter/carga-completa.jmx` |
 | Docker na EC2 | `docker stop/start ms-coordenador-b` / `ms-ia` |
 | Prometheus / Grafana | Métricas (`resilience4j_*`, `up`) |
 
 Comando JMeter (exemplo):
 
 ```powershell
-jmeter -n -t jmeter\assistant-chat.jmx `
+jmeter -n -t jmeter\carga-completa.jmx `
   -JgatewayHost=<EIP> -JgatewayPort=8080 `
   -Jthreads=8 -Jramp=3 -Jduration=45 `
   -l jmeter\resultados\run-baseline-8u.jtl
@@ -153,7 +153,7 @@ Resultado observado:
 
 ## 8. JMeter — capacidade (LLM stub)
 
-Plano: `jmeter/assistant-chat.jmx`  
+Plano: `jmeter/carga-completa.jmx`  
 Endpoint: `POST /api/assistant/chat`
 
 | Usuários | Duração | Amostras | Erros % | Avg ms | p95 ms | Throughput (aprox.) | Nota |
@@ -249,7 +249,7 @@ curl.exe -X POST http://<EIP>:8080/ms-coordenador/api/assistant/chat `
   --data-binary "@jmeter/resultados/chat.json"
 
 # 3) Carga
-jmeter -n -t jmeter\assistant-chat.jmx -JgatewayHost=<EIP> -Jthreads=8 -Jduration=45 `
+jmeter -n -t jmeter\carga-completa.jmx "-JgatewayHost=<EIP>" "-Jusers=8" "-Jduration=45" `
   -l jmeter\resultados\run-baseline-8u.jtl
 
 # 4) Kill réplica (na EC2)

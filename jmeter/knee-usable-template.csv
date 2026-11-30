@@ -1,0 +1,9 @@
+endpoint,users,throughput,average_ms,error_pct,observacao
+chat-stub,1,,,,linear
+chat-stub,2,,,,linear
+chat-stub,5,,,,candidato knee
+chat-stub,8,,,,USABLE demo (>5; Error~0)
+chat-stub,15,,,,degradacao tipica se Error>1%
+chat-stub,20,,,,
+plano,8,,,,grupo 2 do carga-completa.jmx
+# PC->EC2 | AI_STUB=true | Chaos OFF | duration=60s | carga-completa.jmx

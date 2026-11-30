@@ -28,20 +28,25 @@ Endpoints úteis: `/actuator/health`, `/actuator/prometheus`, `/actuator/metrics
 
 ## 2. JMeter
 
-Pasta: `jmeter/`
+Pasta: `jmeter/` — mesmo padrão do middleware (variáveis no Test Plan, Sumário, Árvore, jp@gc). **Sem UDP.**
+
+| Plano | Uso |
+|-------|-----|
+| `carga-completa.jmx` | Chat stub → Plano Lambda (avaliação; Chaos + CB) |
+| `tutorial-gui.md` | Passo a passo GUI |
 
 Requisitos da banca:
 
 1. Usuários simultâneos **> 5** e **abaixo do Knee Capacity**
 2. Summary Report com **zero erros** com sistema saudável
-3. Ligar Chaos Monkey / derrubar instâncias → erros **sobem**
+3. Ligar Chaos Monkey / derrubar instâncias → erros **sobem** (ou CB absorve no plano resiliência)
 4. Desligar Chaos / restaurar → erros **descem**
 5. Grafana/Actuator mostrando CB e saúde o tempo todo
 
 Thread group sugerido (ponto de partida):
 
 - Target: `http://<gateway>:8080/ms-coordenador/api/assistant/chat`
-- Body com `conversationId` e `message` fixos leves (evitar estourar cota LLM na medição de infra — usar stub/perfil se necessário para teste de capacidade puro)
+- Body com `conversationId` e `message` fixos leves — **`AI_STUB=true`** para capacidade/resiliência sem cota LLM
 
 ---
 

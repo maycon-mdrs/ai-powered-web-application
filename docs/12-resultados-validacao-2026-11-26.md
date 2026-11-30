@@ -105,7 +105,7 @@ Rodado **do notebook** (`C:\apache-jmeter-5.6.3`) contra o EIP, com:
 
 1. `AI_STUB=true` no `ms-ia` (Compose overlay) → resposta `[STUB] LLM mockado via config…`
 2. Chaos Monkey **enabled** em `:8081` e `:8083`
-3. Plano `jmeter/assistant-chat.jmx` → `POST /ms-coordenador/api/assistant/chat`
+3. Plano da época: `assistant-chat.jmx` (só chat). Pacote atual: **`jmeter/carga-completa.jmx`** (Chat → Plano).
 
 ```bat
 jmeter -n -t jmeter\assistant-chat.jmx -JgatewayHost=77.114.59.85 -JgatewayPort=8080 ^
@@ -114,6 +114,8 @@ jmeter -n -t jmeter\assistant-chat.jmx -JgatewayHost=77.114.59.85 -JgatewayPort=
 jmeter -n -t jmeter\assistant-chat.jmx -JgatewayHost=77.114.59.85 -JgatewayPort=8080 ^
   -Jthreads=8 -Jramp=5 -Jduration=45 -l jmeter\resultados\run-2026-11-26-jmeter-8u-stub-chaos.jtl
 ```
+
+> Rodadas novas: `jmeter -n -t jmeter\carga-completa.jmx "-JgatewayHost=<EIP>" "-Jusers=8" …`
 
 | Run | Threads | Duração | Amostras | OK | Err | Taxa err | Avg | p95~ | HTTP |
 |-----|---------|---------|----------|----|-----|----------|-----|------|------|

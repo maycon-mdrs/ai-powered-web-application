@@ -339,7 +339,7 @@ curl -X POST http://127.0.0.1:8083/actuator/chaosmonkey/enable
 JMeter no PC:
 
 ```powershell
-jmeter -n -t jmeter\assistant-chat.jmx -JgatewayHost=<EIP> -l jmeter\resultados\run1.jtl
+jmeter -n -t jmeter\carga-completa.jmx "-JgatewayHost=<EIP>" "-Jusers=8" -l jmeter\resultados\run1.jtl
 ```
 
 Túnel se a rede do PC falhar:

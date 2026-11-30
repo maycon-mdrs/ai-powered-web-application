@@ -10,7 +10,7 @@ Ordem sugerida (alinhada ao roteiro):
 6. **HTTP Interface + Zipkin** — `POST /ms-coordenador/api/assistant/plano`; trace Gateway→MS1→Lambda
 7. **Lambda** — Function URL AWS (`PlanoLeituraUrlHandler`); plano só via Gateway dinâmico `…/plano`
 8. **Vault** — ver [vault.md](vault.md) (ou env keys)
-9. **JMeter** — `jmeter/assistant-chat.jmx`, threads >5 e &lt; knee, 0 erros
+9. **JMeter** — `jmeter/carga-completa.jmx` (Chat+Plano; Chaos / CB), threads >5 e &lt; knee, 0 erros saudável
 10. **Kill réplica** — `docker stop ms-coordenador-b` (ou kill do processo); Eureka atualiza; carga na outra
 11. **Chaos Monkey** — `POST .../actuator/chaosmonkey/enable` → erros sobem; disable → descem
 12. **CB / Retry / Fallback / Rate / Bulkhead** — Grafana **TP3 — Overview** (estado/calls do CB) + Actuator `:8081/actuator/circuitbreakers`; Chaos Monkey / kill MS-IA para abrir o CB e mostrar fallback
