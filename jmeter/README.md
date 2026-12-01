@@ -2,13 +2,13 @@
 
 Mesmo padrão do middleware (`middleware/jmeter`): variáveis no Test Plan, Sumário, Árvore, TPS e Response Times (plugins jp@gc).
 
-**Sem UDP.** Só HTTP `:8080` via Gateway. Foco: stub, Chaos Monkey e Circuit Breaker.
+**Sem UDP.** Só HTTP `:8080` via Gateway. Foco: carga, Chaos Monkey e Circuit Breaker.
 
 ## Plano
 
 | Arquivo | Uso |
 |---------|-----|
-| [`carga-completa.jmx`](carga-completa.jmx) | **Avaliação** — Chat stub → Plano Lambda |
+| [`carga-completa.jmx`](carga-completa.jmx) | **Avaliação** — Chat → Plano Lambda |
 | [`tutorial-gui.md`](tutorial-gui.md) | Passo a passo na GUI |
 | [`knee-usable-template.csv`](knee-usable-template.csv) | Tabela Knee / Usable |
 
@@ -17,22 +17,21 @@ Mesmo padrão do middleware (`middleware/jmeter`): variáveis no Test Plan, Sum�
 ```text
 TP3 — Chat + Plano (completo)
  ├── variáveis: gatewayHost, users, ramp, duration
- ├── 1 — Chat stub     → Sumário Chat + Árvore Chat
+ ├── 1 — Chat          → Sumário Chat + Árvore Chat
  ├── 2 — Plano Lambda  → Sumário Plano + Árvore Plano
  ├── jp@gc - Transactions per Second
  └── jp@gc - Response Times Over Time
 ```
 
-Roda em sequência. Demo sem erro: **`users=8`**, stub ON, Chaos OFF.
+Roda em sequência. Demo sem erro: **`users=8`**, Chaos OFF.
 
-Assertions Chat: body contém `STUB` + HTTP 200.  
-Assertions Plano: body contém `paginasPorDia` + HTTP 200.
+Assertions: só **HTTP 200** (Chat e Plano).
 
 ## Pré-requisitos
 
 - JMeter 5.6+ (ex.: `C:\apache-jmeter-5.6.3`)
 - Plugins **jp@gc** (Transactions per Second, Response Times Over Time)
-- Stack na EC2 com **`AI_STUB=true`** no `ms-ia`
+- Stack na EC2 no ar (Gateway `:8080`)
 - Security Group: **8080/TCP** (+ SSH)
 
 ## Variáveis (Test Plan)
@@ -59,17 +58,16 @@ Detalhe: [tutorial-gui.md](tutorial-gui.md).
 
 ## Demo Chaos Monkey
 
-1. Saudável → Error ≈ 0 (assertion STUB).
-2. Ligar assaults no `ms-ia`.
-3. Rodar de novo → Error % sobe no **Sumário Chat** (500 / sem STUB).
-4. Desligar assaults → erros caem.
+1. Saudável → Error ≈ 0.
+2. Ligar Chaos nos coordenadores.
+3. Rodar de novo → Error % / latência sobem.
+4. Desligar Chaos → erros caem.
 
 ## Demo Circuit Breaker / kill
 
-1. Na GUI, **desabilitar** a assertion `Deve conter STUB` (fallback do CB não traz STUB).
-2. Manter assertion **HTTP 200**.
-3. `docker compose stop ms-ia` → após abrir o CB, chat ainda **200** com texto de fallback.
-4. Subir `ms-ia` → stub volta; reabilitar assertion STUB.
+1. `docker stop ms-ia` → chat ainda **200** com texto de fallback (Error % continua baixo).
+2. Actuator CB → `OPEN`.
+3. `docker start ms-ia` → recupera.
 
 ## Knee / Usable
 

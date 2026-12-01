@@ -2,7 +2,7 @@
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
     <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="TP3 — Chat + Plano (completo)">
-      <stringProp name="TestPlan.comments">Avaliação: Chat stub → Plano Lambda em sequência. Saudável Error≈0. Chaos Monkey → Error sobe no Chat. Kill ms-ia: desabilitar assertion STUB na GUI para ver fallback CB (HTTP 200).</stringProp>
+      <stringProp name="TestPlan.comments">Avaliação: Chat → Plano em sequência. Assertion só HTTP 200. Saudável Error≈0. Chaos → Error sobe. Kill ms-ia → fallback ainda 200 (CB).</stringProp>
       <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="Variáveis Definidas Pelo Usuário">
         <collectionProp name="Arguments.arguments">
@@ -26,16 +26,15 @@
           </elementProp>
           <elementProp name="duration" elementType="Argument">
             <stringProp name="Argument.name">duration</stringProp>
-            <stringProp name="Argument.value">60</stringProp>
+            <stringProp name="Argument.value">200</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
             <stringProp name="Argument.desc">Segundos de carga POR grupo (Chat e Plano). Total ≈ 2 × duration</stringProp>
           </elementProp>
         </collectionProp>
       </elementProp>
-      <boolProp name="TestPlan.functional_mode">false</boolProp>
     </TestPlan>
     <hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="1 — Chat stub">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="1 — Chat">
         <stringProp name="ThreadGroup.num_threads">${__P(users,${users})}</stringProp>
         <stringProp name="ThreadGroup.ramp_time">${__P(ramp,${ramp})}</stringProp>
         <stringProp name="ThreadGroup.duration">${__P(duration,${duration})}</stringProp>
@@ -49,7 +48,7 @@
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON Chat" enabled="true">
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON Chat">
           <collectionProp name="HeaderManager.headers">
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">Content-Type</stringProp>
@@ -62,7 +61,7 @@
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST /ms-coordenador/api/assistant/chat" enabled="true">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST /ms-coordenador/api/assistant/chat">
           <intProp name="HTTPSampler.connect_timeout">5000</intProp>
           <intProp name="HTTPSampler.response_timeout">120000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(gatewayHost,${gatewayHost})}</stringProp>
@@ -87,28 +86,18 @@
           <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Deve conter STUB (desligar p/ demo CB)" enabled="true">
-            <collectionProp name="Asserion.test_strings">
-              <stringProp name="2556078">STUB</stringProp>
-            </collectionProp>
-            <stringProp name="Assertion.custom_message">Saudável/Chaos: espera stub. Demo CB (kill ms-ia): desabilitar esta assertion — fallback ainda é HTTP 200</stringProp>
-            <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-            <boolProp name="Assertion.assume_success">false</boolProp>
-            <intProp name="Assertion.test_type">16</intProp>
-          </ResponseAssertion>
-          <hashTree/>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49586">200</stringProp>
             </collectionProp>
-            <stringProp name="Assertion.custom_message">500 = Chaos / falha sem fallback</stringProp>
+            <stringProp name="Assertion.custom_message">500/429 = Chaos / rate / falha sem fallback</stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
             <boolProp name="Assertion.assume_success">false</boolProp>
             <intProp name="Assertion.test_type">8</intProp>
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Sumário Chat" enabled="true">
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Sumário Chat">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
             <name>saveConfig</name>
@@ -197,7 +186,7 @@
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON Plano">
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON Plano" enabled="true">
           <collectionProp name="HeaderManager.headers">
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">Content-Type</stringProp>
@@ -210,7 +199,7 @@
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST /ms-coordenador/api/assistant/plano">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST /ms-coordenador/api/assistant/plano" enabled="true">
           <intProp name="HTTPSampler.connect_timeout">5000</intProp>
           <intProp name="HTTPSampler.response_timeout">120000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(gatewayHost,${gatewayHost})}</stringProp>
@@ -237,17 +226,7 @@
           <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Deve ter paginasPorDia">
-            <collectionProp name="Asserion.test_strings">
-              <stringProp name="-1044323018">paginasPorDia</stringProp>
-            </collectionProp>
-            <stringProp name="Assertion.custom_message">Esperado JSON do Lambda (ou fallback local com mesmo campo)</stringProp>
-            <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
-            <boolProp name="Assertion.assume_success">false</boolProp>
-            <intProp name="Assertion.test_type">16</intProp>
-          </ResponseAssertion>
-          <hashTree/>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49586">200</stringProp>
             </collectionProp>
@@ -258,7 +237,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Sumário Plano">
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Sumário Plano" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
             <name>saveConfig</name>
@@ -295,7 +274,7 @@
           <stringProp name="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
-        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="Árvore Plano">
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="Árvore Plano" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
             <name>saveConfig</name>

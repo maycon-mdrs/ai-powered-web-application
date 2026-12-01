@@ -29,10 +29,10 @@ Resposta com `STUB`.
 ```text
 TP3 — Chat + Plano (completo)
  ├── 1 — Chat stub
- │    ├── POST …/chat + STUB + HTTP 200
+ │    ├── POST …/chat + HTTP 200
  │    ├── Sumário Chat + Árvore Chat
  ├── 2 — Plano Lambda
- │    ├── POST …/plano + paginasPorDia + HTTP 200
+ │    ├── POST …/plano + HTTP 200
  │    ├── Sumário Plano + Árvore Plano
  ├── jp@gc - Transactions per Second
  └── jp@gc - Response Times Over Time
@@ -53,10 +53,10 @@ TP3 — Chat + Plano (completo)
 
 ## 3. Saudável → Chaos → CB
 
-1. Stub ON, Chaos OFF → **Start** → Error ≈ 0.
-2. Chaos ON → Clear → Start → Error sobe no Sumário Chat.
-3. Chaos OFF. Desabilitar assertion **STUB**. Parar `ms-ia` → chat ainda 200 (fallback).
-4. Subir `ms-ia`, reabilitar STUB.
+1. Chaos OFF → **Start** → Error ≈ 0.
+2. Chaos ON → Clear → Start → Error/latência sobem.
+3. Chaos OFF. Parar `ms-ia` → chat ainda 200 (fallback).
+4. Subir `ms-ia`.
 
 ---
 
