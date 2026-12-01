@@ -7,6 +7,9 @@ spring:
   config:
     import: configserver:${CONFIG_SERVER_URL:http://localhost:8888}
   cloud:
+    loadbalancer:
+      retry:
+        enabled: false
     gateway:
       server:
         webflux:
@@ -19,7 +22,6 @@ eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_DEFAULT_ZONE:http://127.0.0.1:8761/eureka/,http://127.0.0.1:8762/eureka/}
-    # Sem isso, /actuator/refresh derruba o DiscoveryClient e o gateway some do Eureka
     refresh:
       enable: false
   instance:
