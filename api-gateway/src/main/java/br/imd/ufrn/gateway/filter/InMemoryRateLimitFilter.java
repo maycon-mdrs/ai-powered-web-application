@@ -4,10 +4,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.springframework.cloud.context.environment.EnvironmentChangeEvent;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
-import org.springframework.context.ApplicationListener;
 import org.springframework.core.Ordered;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -18,8 +16,7 @@ import reactor.core.publisher.Mono;
 
 /** Rate limit por IP em janela de 1 segundo ({@link GatewayRateLimitProperties}). */
 @Component
-public class InMemoryRateLimitFilter
-        implements GlobalFilter, Ordered, ApplicationListener<EnvironmentChangeEvent> {
+public class InMemoryRateLimitFilter implements GlobalFilter, Ordered {
 
     private final Map<String, Window> windows = new ConcurrentHashMap<>();
     private final GatewayRateLimitProperties rateLimitProperties;
@@ -29,16 +26,7 @@ public class InMemoryRateLimitFilter
     }
 
     @Override
-    public void onApplicationEvent(EnvironmentChangeEvent event) {
-        windows.clear();
-    }
-
-    @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        if (exchange.getRequest().getURI().getPath().startsWith("/actuator")) {
-            return chain.filter(exchange);
-        }
-
         int perSecond = rateLimitProperties.getPerSecond();
         String key = clientKey(exchange);
         long now = System.currentTimeMillis();
