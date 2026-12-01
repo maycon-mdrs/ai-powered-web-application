@@ -43,10 +43,14 @@ eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_DEFAULT_ZONE:http://127.0.0.1:8761/eureka/,http://127.0.0.1:8762/eureka/}
+    refresh:
+      enable: false
   instance:
     prefer-ip-address: ${EUREKA_PREFER_IP:true}
     ip-address: ${EUREKA_INSTANCE_IP:127.0.0.1}
     hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    non-secure-port: ${server.port:${SERVER_PORT:8082}}
+    instance-id: ${EUREKA_INSTANCE_HOSTNAME:${spring.application.name}}:${server.port:${SERVER_PORT:8082}}
 
 management:
   endpoints:

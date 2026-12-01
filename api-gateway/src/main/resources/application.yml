@@ -19,10 +19,15 @@ eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_DEFAULT_ZONE:http://127.0.0.1:8761/eureka/,http://127.0.0.1:8762/eureka/}
+    # Sem isso, /actuator/refresh derruba o DiscoveryClient e o gateway some do Eureka
+    refresh:
+      enable: false
   instance:
     prefer-ip-address: ${EUREKA_PREFER_IP:true}
     ip-address: ${EUREKA_INSTANCE_IP:127.0.0.1}
     hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    non-secure-port: ${server.port:8080}
+    instance-id: ${EUREKA_INSTANCE_HOSTNAME:${spring.application.name}}:${server.port:8080}
 
 management:
   endpoints:
